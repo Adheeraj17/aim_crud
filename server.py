@@ -436,10 +436,10 @@ def clear_students():
     except MySQLdb.Error as exc:
         return jsonify({"error": f"MySQL error: {exc}"}), 500
 
-
 if __name__ == "__main__":
     ensure_table_initialized()
-    host = os.getenv("FLASK_HOST", "127.0.0.1")
-    port = int(os.getenv("PORT") or os.getenv("FLASK_PORT") or "8092")
-    debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
-    app.run(host=host, port=port, debug=debug)
+
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", 8092))
+
+    app.run(host=host, port=port, debug=False)
