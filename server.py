@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from contextlib import contextmanager
 from datetime import date, datetime
 from decimal import Decimal
@@ -28,7 +29,14 @@ def get_db_settings() -> dict[str, Any]:
     if not os.getenv("PORT"):
         load_dotenv(BASE_DIR / ".env", override=True)
 
-    ssl_ca = os.getenv("MYSQL_SSL_CA", "")
+    ssl_ca = os.getenv("MYSQL_SSL_CA", "").strip()
+    ssl_ca_pem = os.getenv("MYSQL_SSL_CA_PEM", "").strip()
+    if not ssl_ca and ssl_ca_pem:
+        pem_path = Path(tempfile.gettempdir()) / "aim_crud_mysql_ca.pem"
+        normalized_pem = ssl_ca_pem.replace("\\n", "\n")
+        if not pem_path.exists() or pem_path.read_text(encoding="utf-8") != normalized_pem:
+            pem_path.write_text(normalized_pem, encoding="utf-8")
+        ssl_ca = str(pem_path)
     mysql_url = os.getenv("MYSQL_URL") or os.getenv("MYSQL_PUBLIC_URL") or ""
     if mysql_url:
         parsed = urlparse(mysql_url)
@@ -83,13 +91,16 @@ def _connect(include_database: bool = True) -> Any:
         "port": cfg["port"],
         "user": cfg["user"],
         "passwd": cfg["password"],
-        "connect_timeout": 5,
+        "connect_timeout": 10,
         "charset": "utf8mb4",
     }
     if include_database:
         params["db"] = cfg["database"]
-    if cfg.get("ssl") and cfg.get("ssl_ca"):
-        params["ssl"] = {"ca": cfg["ssl_ca"]}
+    if cfg.get("ssl"):
+        if cfg.get("ssl_ca"):
+            params["ssl"] = {"ca": cfg["ssl_ca"]}
+        else:
+            params["ssl_mode"] = "REQUIRED"
     return MySQLdb.connect(**params)
 
 

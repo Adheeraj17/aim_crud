@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIM COMPUTERS | Student CRUD &amp; Fee Messaging Portal</title>
+  <meta
+    name="description"
+    content="AIM COMPUTERS Student Management Portal with full CRUD operations and WhatsApp, SMS, and Gmail messaging. Contact: 9849896951 | amktnk@gmail.com."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=23" />
+</head>
+<body>
+  <!-- Top Contact Ribbon -->
+  <div class="top-ribbon">
+    <div class="container top-ribbon-inner">
+      <p class="ribbon-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        AIM COMPUTERS • Student Records, Fee Tracking &amp; Messaging
+      </p>
+      <div class="ribbon-links">
+        <a href="tel:9849896951" class="ribbon-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          9849896951
+        </a>
+        <span class="ribbon-divider" aria-hidden="true">|</span>
+        <a href="mailto:amktnk@gmail.com" class="ribbon-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          amktnk@gmail.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AIM COMPUTERS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2.5"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 17v4"></path>
+            <path d="m9 9 2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">AIM</span>
+          <span class="brand-subtitle">COMPUTERS</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navMenu" aria-label="Primary navigation">
+        <a href="#crud-form">Add / Edit Student</a>
+        <a href="#records">Student Records</a>
+        <a href="#location-map">Location</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:9849896951" class="btn btn-outline btn-sm">Call 9849896951</a>
+        <a href="#crud-form" class="btn btn-primary btn-sm">+ Add Student</a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-tag"><span class="eyebrow-aim">AIM</span> <span class="eyebrow-computers">COMPUTERS</span></span>
+            <span class="eyebrow-note">Computer Education &amp; Software Solutions</span>
+          </div>
+          <h1>Student CRUD &amp; Fee Messaging System</h1>
+          <p class="hero-lead">
+            Create, read, update, and delete student records with <strong>ID</strong>,
+            <strong>Name</strong>, <strong>Address</strong>, <strong>Phone Number</strong>,
+            <strong>Date of Birth</strong>, <strong>Course</strong>, <strong>Fees</strong>,
+            <strong>Paid</strong>, and auto-calculated <strong>Due</strong> — and send updates directly via
+            <strong>WhatsApp</strong>, <strong>SMS</strong>, or <strong>Gmail</strong>.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#crud-form" class="btn btn-accent btn-lg">
+              Manage Student Records
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#records" class="btn btn-glass btn-lg">
+              View All Records
+            </a>
+          </div>
+
+          <div class="hero-quick-contact">
+            <div class="quick-item">
+              <span class="quick-label">Direct Phone</span>
+              <a href="tel:9849896951" class="quick-value">9849896951</a>
+            </div>
+            <div class="quick-item">
+              <span class="quick-label">Gmail</span>
+              <a href="mailto:amktnk@gmail.com" class="quick-value">amktnk@gmail.com</a>
+            </div>
+            <div class="quick-item">
+              <span class="quick-label">Location</span>
+              <a href="#location-map" class="quick-value">Tanuku, AP</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <img
+            src="assets/aim-computers-banner.jpg?v=3"
+            alt="AIM COMPUTERS — Computer Education and Software Solutions: IT to AI, Be ready for your future. Near Bhashyam School, Tanuku. Contact 9849896951"
+            class="showcase-image"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Student CRUD Form & Records Section -->
+    <section class="section form-section" id="crud-form">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">CRUD Operations</span>
+          <h2 id="formHeading">Add New Student Record</h2>
+          <p class="section-subtitle">
+            Enter student details and fee status below. <strong>Due</strong> updates automatically from <strong>Fees &minus; Paid</strong>, and you can send the record via WhatsApp, SMS, or Gmail anytime.
+          </p>
+        </div>
+
+        <!-- Summary KPI Strip -->
+        <div class="kpi-strip" aria-label="Student Fee Summary">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Students</span>
+            <strong id="kpiTotalStudents" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Fees</span>
+            <strong id="kpiTotalFees" class="kpi-value">0/-</strong>
+          </div>
+          <div class="kpi-card kpi-paid">
+            <span class="kpi-label">Total Paid</span>
+            <strong id="kpiTotalPaid" class="kpi-value">0/-</strong>
+          </div>
+          <div class="kpi-card kpi-due">
+            <span class="kpi-label">Total Due</span>
+            <strong id="kpiTotalDue" class="kpi-value">0/-</strong>
+          </div>
+        </div>
+
+        <div class="app-form-card">
+          <div class="lookup-bar" role="search" aria-label="Retrieve, update, or delete student by ID or Name">
+            <div class="lookup-text">
+              <strong>Retrieve Student by ID or Name (Send Message, Update, or Delete)</strong>
+              <span>Enter a Student ID or Name and click <strong>Find &amp; Load</strong> to retrieve their MySQL data first — then send via <strong>WhatsApp</strong>, <strong>SMS</strong>, or <strong>Email</strong>, update any field, or delete by ID.</span>
+            </div>
+            <div class="lookup-controls">
+              <input
+                type="text"
+                id="lookupQuery"
+                list="studentLookupList"
+                placeholder="Type ID (e.g. AIM-101) or Student Name..."
+                aria-label="Enter Student ID or Name"
+              />
+              <datalist id="studentLookupList"></datalist>
+              <button type="button" id="lookupLoadBtn" class="btn btn-primary btn-sm">Find &amp; Load</button>
+              <button type="button" id="lookupDeleteBtn" class="btn btn-outline btn-sm btn-danger-outline">Delete by ID</button>
+            </div>
+            <div id="lookupMatches" class="lookup-matches hidden" aria-live="polite"></div>
+          </div>
+
+          <div id="editModeBanner" class="edit-banner hidden">
+            <span>Editing record <strong id="editModeIdLabel"></strong> — make your changes and click <strong>Update Record</strong>.</span>
+            <button type="button" id="cancelEditBtn" class="btn btn-outline btn-sm">Cancel Edit</button>
+          </div>
+
+          <form id="crudStudentForm" class="app-form" novalidate>
+            <div class="crud-form-grid">
+              <div class="app-field">
+                <label for="fieldId">ID <span class="req">*</span></label>
+                <div class="id-input-group">
+                  <input
+                    type="text"
+                    id="fieldId"
+                    name="id"
+                    placeholder="e.g. AIM-101"
+                    required
+                  />
+                  <button type="button" id="generateIdBtn" class="btn btn-outline btn-sm" title="Generate next ID">Auto ID</button>
+                </div>
+              </div>
+
+              <div class="app-field">
+                <label for="fieldName">Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="fieldName"
+                  name="name"
+                  placeholder="Enter student full name"
+                  required
+                />
+              </div>
+
+              <div class="app-field">
+                <label for="fieldPhone">Phone Number <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="fieldPhone"
+                  name="phone"
+                  placeholder="e.g. 9849896951"
+                  required
+                />
+              </div>
+
+              <div class="app-field">
+                <label for="fieldGmail">Gmail <span class="req">*</span></label>
+                <input
+                  type="email"
+                  id="fieldGmail"
+                  name="gmail"
+                  placeholder="e.g. student@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="app-field">
+                <label for="fieldDob">Date of Birth <span class="req">*</span></label>
+                <input
+                  type="date"
+                  id="fieldDob"
+                  name="dob"
+                  required
+                />
+              </div>
+
+              <div class="app-field">
+                <label for="fieldCourse">Course (AIM COMPUTERS) <span class="req">*</span></label>
+                <select id="fieldCourse" name="course" required>
+                  <option value="">-- Select Institute Course --</option>
+                  <option value="MS - Office">MS - Office</option>
+                  <option value="Photoshop">Photoshop</option>
+                  <option value="Tally">Tally</option>
+                  <option value="DTP">DTP</option>
+                  <option value="Web Designing">Web Designing</option>
+                  <option value="DCA / PGDCA">DCA / PGDCA</option>
+                  <option value="C">C</option>
+                  <option value="C++">C++</option>
+                  <option value="JAVA">JAVA</option>
+                  <option value="Python">Python</option>
+                  <option value="Data Structures">Data Structures</option>
+                  <option value="ORACLE (DBMS)">ORACLE (DBMS)</option>
+                  <option value="SQL">SQL</option>
+                </select>
+              </div>
+
+              <div class="app-field crud-field-wide">
+                <label for="fieldAddress">Address <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="fieldAddress"
+                  name="address"
+                  placeholder="Door No, Street, Area, City"
+                  required
+                />
+              </div>
+
+              <div class="app-field">
+                <label for="fieldFees">Fees <span class="req">*</span></label>
+                <input
+                  type="number"
+                  id="fieldFees"
+                  name="fees"
+                  min="0"
+                  step="any"
+                  placeholder="e.g. 5000"
+                  required
+                />
+              </div>
+
+              <div class="app-field">
+                <label for="fieldPaid">Paid <span class="req">*</span></label>
+                <input
+                  type="number"
+                  id="fieldPaid"
+                  name="paid"
+                  min="0"
+                  step="any"
+                  placeholder="e.g. 3000"
+                  required
+                />
+              </div>
+
+              <div class="app-field">
+                <label for="fieldDue">Due <small class="field-hint">(Auto: Fees &minus; Paid)</small></label>
+                <input
+                  type="number"
+                  id="fieldDue"
+                  name="due"
+                  min="0"
+                  step="any"
+                  placeholder="0"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="forward-channel-bar" role="group" aria-label="Send student details after save">
+              <span class="forward-label">After Save, Open Message via:</span>
+              <div class="forward-options">
+                <label class="forward-option">
+                  <input type="radio" name="forwardMethod" value="none" checked />
+                  <span>Save Only</span>
+                </label>
+                <label class="forward-option">
+                  <input type="radio" name="forwardMethod" value="whatsapp" />
+                  <span>WhatsApp</span>
+                </label>
+                <label class="forward-option">
+                  <input type="radio" name="forwardMethod" value="sms" />
+                  <span>SMS</span>
+                </label>
+                <label class="forward-option">
+                  <input type="radio" name="forwardMethod" value="gmail" />
+                  <span>Gmail</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="formError" class="form-alert form-alert-error hidden" role="alert"></div>
+
+            <div id="formReceipt" class="form-receipt hidden" role="status" aria-live="polite">
+              <div class="receipt-top">
+                <div>
+                  <strong id="receiptHeadline">Student Record Saved</strong>
+                  <span id="receiptIdBadge" class="receipt-id-badge"></span>
+                </div>
+                <div class="receipt-actions">
+                  <a id="receiptWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Send WhatsApp</a>
+                  <a id="receiptSmsBtn" href="#" class="btn btn-sms btn-sm">Send SMS</a>
+                  <a id="receiptGmailBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gmail btn-sm">Send Email (Gmail)</a>
+                  <button type="button" id="receiptCopyMsgBtn" class="btn btn-outline btn-sm">Copy Message</button>
+                </div>
+              </div>
+              <div id="receiptSummary" class="receipt-summary"></div>
+              <div class="receipt-msg-box">
+                <div class="receipt-msg-head">
+                  <span>Student Data Message Preview</span>
+                  <small>Auto-copied when using SMS (paste with Ctrl+V if SMS box opens blank)</small>
+                </div>
+                <pre id="receiptMsgPreview" class="receipt-msg-preview"></pre>
+              </div>
+            </div>
+
+            <div class="app-form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">
+                Save Student Record
+              </button>
+              <button type="button" id="formDeleteByIdBtn" class="btn btn-outline btn-lg btn-danger-outline">
+                Delete by ID
+              </button>
+              <button type="reset" id="resetBtn" class="btn btn-outline btn-lg">
+                Reset Form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Student Records Table (Read / Update / Delete / Send) -->
+        <div class="records-card" id="records">
+          <div class="records-header">
+            <div>
+              <h3>Student Records (<span id="recordsCount">0</span>)</h3>
+              <p>Saved directly in MySQL (<code>aim_computers_db.student_crud_records</code>) — inspect anytime in MySQL Workbench.</p>
+              <span id="dbStatusBadge" class="db-status-pill db-checking">
+                <span class="db-dot" aria-hidden="true"></span>
+                <span id="dbStatusText">Connecting to MySQL...</span>
+              </span>
+            </div>
+            <div class="records-controls">
+              <select id="dueFilter" class="records-filter" aria-label="Filter by fee status">
+                <option value="all">All Status</option>
+                <option value="due">Pending Due</option>
+                <option value="paid">Fully Paid</option>
+              </select>
+              <input
+                type="search"
+                id="recordsSearch"
+                class="records-search"
+                placeholder="Search ID, name, phone, course..."
+                aria-label="Search student records"
+              />
+              <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="records-table-wrap">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Address</th>
+                  <th>Phone Number</th>
+                  <th>Gmail</th>
+                  <th>Date of Birth</th>
+                  <th>Course</th>
+                  <th>Fees</th>
+                  <th>Paid</th>
+                  <th>Due</th>
+                  <th>Send Message</th>
+                  <th>CRUD Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody">
+                <tr>
+                  <td colspan="12" class="empty-row">No student records yet. Add your first student above.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-tag">Contact &amp; Admissions</span>
+          <h2>Get in Touch with AIM COMPUTERS</h2>
+          <p class="section-subtitle">
+            Reach AIM COMPUTERS directly by phone, Gmail, or visit our campus in Tanuku.
+          </p>
+        </div>
+
+        <div class="contact-info-grid">
+          <div class="contact-card">
+            <div class="contact-card-icon phone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-card-body">
+              <span class="contact-label">Phone Number</span>
+              <a href="tel:9849896951" class="contact-value">9849896951</a>
+              <p>Call directly for admission details, fees, and batch availability.</p>
+              <div class="contact-card-actions">
+                <a href="tel:9849896951" class="btn btn-primary btn-sm">Call Now</a>
+                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="9849896951">
+                  Copy Number
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon email-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="contact-card-body">
+              <span class="contact-label">Gmail Address</span>
+              <a href="mailto:amktnk@gmail.com" class="contact-value">amktnk@gmail.com</a>
+              <p>Send us an email anytime with your course name and contact number.</p>
+              <div class="contact-card-actions">
+                <a href="mailto:amktnk@gmail.com?subject=AIM%20COMPUTERS%20Inquiry" class="btn btn-primary btn-sm">Send Email</a>
+                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="amktnk@gmail.com">
+                  Copy Gmail
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon location-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-card-body">
+              <span class="contact-label">Institute Address</span>
+              <span class="contact-value contact-address">Near Bhashyam School, Tanuku</span>
+              <p>34-9-21, Seeni Vari St, Venkatarayapuram, Tanuku, Andhra Pradesh 534211.</p>
+              <div class="contact-card-actions">
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=Aim+Computer+Institute,+Tanuku,+Andhra+Pradesh+534211"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  Get Directions
+                </a>
+                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="Aim Computer Institute, 34-9-21, Seeni Vari St, Near Bhashyam School, Venkatarayapuram, Tanuku, Andhra Pradesh 534211">
+                  Copy Address
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Institute Map -->
+        <div class="map-card" id="location-map">
+          <div class="map-card-header">
+            <div>
+              <span class="map-kicker">Institute Location Map</span>
+              <h3>AIM COMPUTERS — Tanuku</h3>
+              <p>34-9-21, Seeni Vari St, Near Bhashyam School, Venkatarayapuram, Tanuku, AP 534211</p>
+            </div>
+            <div class="map-actions">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Aim+Computer+Institute,+Tanuku,+Andhra+Pradesh+534211"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent btn-sm"
+              >
+                Trace Route / Directions
+              </a>
+              <a
+                href="https://www.google.com/maps/place/Aim+Computer+Institute/@16.7480581,81.6802929,17z/data=!3m1!4b1!4m6!3m5!1s0x3a37b7fccd162f07:0xe2dce0825d89cff0!8m2!3d16.7480581!4d81.6802929!16s%2Fg%2F11dfgrfv_h"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              class="map-frame"
+              title="AIM COMPUTERS (Aim Computer Institute) Location Map — Tanuku"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.574727553236!2d81.6802929!3d16.748058099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a37b7fccd162f07%3A0xe2dce0825d89cff0!2sAim%20Computer%20Institute!5e0!3m2!1sen!2sin!4v1797571137157!5m2!1sen!2sin"
+              loading="lazy"
+              allowfullscreen=""
+              referrerpolicy="strict-origin-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand footer-brand-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2.5"></rect>
+              <path d="M8 21h8"></path>
+              <path d="M12 17v4"></path>
+              <path d="m9 9 2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">AIM</span>
+            <span class="brand-subtitle">COMPUTERS</span>
+          </span>
+        </div>
+        <p>AIM COMPUTERS student record management, fee tracking, and multi-channel messaging portal.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#crud-form">Add / Edit Student</a></li>
+          <li><a href="#records">Student Records</a></li>
+          <li><a href="#location-map">Location Map</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li>Phone: <a href="tel:9849896951">9849896951</a></li>
+          <li>Gmail: <a href="mailto:amktnk@gmail.com">amktnk@gmail.com</a></li>
+          <li>Address: <a href="#location-map">Near Bhashyam School, Tanuku</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> AIM COMPUTERS. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>
